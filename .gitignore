@@ -1,0 +1,7 @@
+node_modules/
+dist/
+foliofold.html
+*.tgz
+*.folio.json
+*.pdf
+.DS_Store

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f5f1">
+  <meta name="description" content="A local desk for turning page images into folded booklets and reading proofs.">
+  <title>Foliofold — Press desk</title>
+  <link rel="stylesheet" href="src/editor.css">
+  <script defer src="src/press.js"></script>
+  <script defer src="src/art.js"></script>
+  <script defer src="src/editor.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i></span> Foliofold</div>
+    <div class="actions">
+      <button id="language" class="bare">中文</button>
+      <button id="help" class="bare" data-t="help"></button>
+      <button id="empty" data-t="empty"></button>
+      <button class="dark" id="export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span data-t="export"></span></button>
+    </div>
+  </header>
+  <main>
+    <section class="rail">
+      <div class="group"><h2 data-t="pages"></h2><span id="pageCount"></span>
+        <button id="add">＋ <span data-t="add"></span></button>
+      </div>
+      <input type="file" multiple hidden accept="image/jpeg,image/png,image/webp" id="images">
+      <div class="list" id="list"></div>
+      <div class="group tools">
+        <button id="earlier" data-hint="earlier">↑</button>
+        <button id="later" data-hint="later">↓</button>
+        <button id="turn" data-hint="turn">↻</button>
+        <button id="remove" data-hint="remove">−</button>
+        <button id="undo" data-hint="undo">↶</button>
+      </div>
+      <button id="sample" class="bare" data-t="sample"></button>
+    </section>
+    <section class="proof">
+      <div class="toolbar">
+        <div class="seg"><button id="booklet" data-t="booklet"></button><button id="reader" data-t="reader"></button></div>
+        <span id="paper"></span>
+      </div>
+      <div class="desk" id="desk">
+        <canvas id="proof" width="1485" height="1050"></canvas>
+        <button id="browse" hidden data-t="browse"></button>
+        <span id="order"></span>
+      </div>
+      <div class="navigation">
+        <button id="prev" data-hint="prev">←</button>
+        <div class="folio"><strong id="face"></strong><output id="count"></output></div>
+        <button id="next" data-hint="next">→</button>
+      </div>
+    </section>
+    <section class="panel">
+      <h2 data-t="settings"></h2>
+      <label><span data-t="paper"></span>
+        <select id="size"><option>A4</option><option>Letter</option><option>A3</option></select>
+      </label>
+      <label class="print"><span data-t="binding"></span>
+        <select id="binding"><option value="left" data-t="left"></option><option value="right" data-t="right"></option></select>
+      </label>
+      <label><span data-t="fit"></span>
+        <select id="fit"><option value="contain" data-t="contain"></option><option value="cover" data-t="cover"></option></select>
+      </label>
+      <label class="print"><span data-t="pad"></span>
+        <select id="pad"><option value="beforeLast" data-t="beforeLast"></option><option value="end" data-t="end"></option></select>
+      </label>
+      <label class="margin"><span data-t="margin"></span> <output id="distance"></output>
+        <input type="range" min="0" max="25" id="margin">
+      </label>
+      <label class="check print"><span data-t="marks"></span><input type="checkbox" id="marks"></label>
+      <label class="check"><span data-t="folios"></span><input id="folios" type="checkbox"></label>
+      <div class="summary">
+        <strong id="totals"></strong>
+        <p id="instruction"></p>
+      </div>
+    </section>
+  </main>
+  <footer><span data-t="hint"></span><strong id="status" role="status"></strong></footer>
+  <dialog id="guide">
+    <div class="group"><h2 data-t="help"></h2><button class="bare" id="close" data-hint="close">×</button></div>
+    <p data-t="guide"></p><p data-t="guide2"></p><p data-t="guide3"></p><p data-t="guide4"></p>
+  </dialog>
+  <noscript>This local application requires JavaScript.</noscript>
+</body></html>

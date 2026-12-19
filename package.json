@@ -1,0 +1,14 @@
+{
+  "name": "foliofold",
+  "version": "1.0.0",
+  "description": "Offline booklet imposition, reading proofs and JPEG-to-PDF layout.",
+  "main": "src/press.js",
+  "license": "MIT",
+  "files": ["index.html", "src/", "tools/", "README.zh-CN.md", "docs/"],
+  "scripts": {
+    "test": "node --test tests/press.test.cjs tests/pdf.test.cjs",
+    "portable": "node tools/inline.cjs"
+  },
+  "engines": { "node": ">=20" },
+  "keywords": ["print", "zine", "booklet", "imposition", "pdf"]
+}
