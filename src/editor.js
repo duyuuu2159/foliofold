@@ -49,7 +49,10 @@
       private:"仅保留本次会话", busy:"请稍候…", noImage:"还没有页面", pp:"页"
     }
   };
-  let lang = /^zh/i.test(navigator.language) ? "zh" : "en";
+  const linkedLocale = new URLSearchParams(location.search).get("lang")?.toLowerCase();
+  const linkedLanguage = ["zh", "zh-cn", "zh-hans"].includes(linkedLocale) ? "zh"
+    : linkedLocale === "en" ? "en" : null;
+  let lang = linkedLanguage ?? (/^zh/i.test(navigator.language) ? "zh" : "en");
   let pages=window.SampleEdition(), selected=0, side=0, busy=false, fromDrag=null;
   let config=P.settings(), plan=null;
   const past=[];

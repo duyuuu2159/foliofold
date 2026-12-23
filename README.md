@@ -6,6 +6,8 @@
 
 ![Eight-page Shape Notes edition on the press desk](docs/desk.png)
 
+**Language links.** Open `foliofold.html?lang=zh-CN` or append `?lang=en` to the editor URL to choose the initial UI language. Without a recognised value the usual default applies. The language switch stays available.
+
 ## Try the sample first
 
 Open `index.html` from the extracted source, or double-click the standalone

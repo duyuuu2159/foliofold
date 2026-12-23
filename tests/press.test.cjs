@@ -1,6 +1,10 @@
 "use strict";
 const {test}=require("node:test");
 const assert=require("node:assert/strict");
+const cp=require("node:child_process");
+const fs=require("node:fs");
+const os=require("node:os");
+const path=require("node:path");
 const P=require("../src/press.js");
 
 test("a 12-page stack from the outside in",()=>{
@@ -78,4 +82,41 @@ test("reordering and quarter turns are non-mutating",()=>{
   assert.equal(a[0].turn,0);
   assert.throws(()=>P.move(0,-1,a));
   assert.throws(()=>P.rotate(9,1,a));
+});
+test("portable builder has help, rejects ambiguous arguments and never overwrites",()=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"foliofold-cli-"));
+  const script=path.join(__dirname,"../tools/inline.cjs");
+  const run=(...args)=>cp.spawnSync(process.execPath,[script,...args],{cwd:dir,encoding:"utf8"});
+  try {
+    const help=run("--help");
+    assert.equal(help.status,0,help.stderr);
+    assert.match(help.stdout,/Usage: node tools\/inline\.cjs/);
+    assert.equal(help.stderr,"");
+    const extra=run("kept.html","ignored.html");
+    assert.equal(extra.status,2);
+    assert.match(extra.stderr,/Expected at most one output path/);
+    assert.doesNotMatch(extra.stderr,/\n\s+at /);
+    assert.equal(fs.existsSync(path.join(dir,"kept.html")),false);
+    assert.equal(fs.existsSync(path.join(dir,"ignored.html")),false);
+    const built=run("foliofold.html");
+    assert.equal(built.status,0,built.stderr);
+    const html=fs.readFileSync(path.join(dir,"foliofold.html"),"utf8");
+    assert.equal((html.match(/<script>/g)||[]).length,3);
+    assert.doesNotMatch(html,/src="src\//);
+    const again=run("foliofold.html");
+    assert.equal(again.status,2);
+    assert.doesNotMatch(again.stderr,/\n\s+at /);
+    assert.equal(fs.readFileSync(path.join(dir,"foliofold.html"),"utf8"),html);
+    const nested=path.join("drafts","中 文","foliofold.html");
+    const nestedBuilt=run(nested);
+    assert.equal(nestedBuilt.status,0,nestedBuilt.stderr);
+    const nestedPath=path.join(dir,nested);
+    const nestedHtml=fs.readFileSync(nestedPath,"utf8");
+    assert.equal(nestedHtml,html);
+    const nestedAgain=run(nested);
+    assert.equal(nestedAgain.status,2);
+    assert.equal(fs.readFileSync(nestedPath,"utf8"),nestedHtml);
+  } finally {
+    fs.rmSync(dir,{recursive:true,force:true});
+  }
 });
