@@ -1,3 +1,5 @@
+> **Development has moved.** [Open the maintained project](https://github.com/duyuuu2159/duyu-offline/tree/main/apps/foliofold). This repository preserves the original versions and history.
+
 # Foliofold
 
 **Build a folded booklet from page images. See what lands on the back before printing.**

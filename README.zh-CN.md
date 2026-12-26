@@ -1,3 +1,5 @@
+> **维护地址已变更。** [查看新版源码和文档](https://github.com/duyuuu2159/duyu-offline/blob/main/apps/foliofold/README.zh-CN.md) · 本仓库保留原有版本与提交记录。
+
 # Foliofold · 折页小册子工作台
 
 用 JPG、PNG、WebP 原稿拼出双面小册子。所有页面只在当前浏览器标签中处理。无需联网和账号，关闭前请导出 PDF。
